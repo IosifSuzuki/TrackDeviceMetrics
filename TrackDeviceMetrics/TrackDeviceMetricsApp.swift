@@ -9,9 +9,19 @@ import SwiftUI
 
 @main
 struct TrackDeviceMetricsApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
+  let deviceMetricService: DeviceMetricsService
+  @StateObject var contentViewModel: ContentViewModel
+  
+  init() {
+    let service = DeviceMetricsService()
+    service.configure()
+    deviceMetricService = service
+    _contentViewModel = StateObject(wrappedValue: ContentViewModel(deviceMetricsService: service))
+  }
+  
+  var body: some Scene {
+    WindowGroup {
+      ContentView(viewModel: contentViewModel)
     }
+  }
 }
